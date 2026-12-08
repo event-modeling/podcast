@@ -44,12 +44,13 @@
       <enclosure 
         url="{{ .Params.audio | absURL }}"
         type="audio/mpeg"
-        length="{{ with resources.Get .Params.audio }}{{ .Size }}{{ end }}"
+        length="{{ with .Params.length }}{{ . }}{{ else }}{{ with resources.Get .Params.audio }}{{ .Size }}{{ end }}{{ end }}"
       />
       
       <itunes:title>{{ .Title }}</itunes:title>
       <itunes:author>{{ delimit $.Site.Params.authors ", " }}</itunes:author>
-      <itunes:duration>{{ with resources.Get .Params.audio }}{{ div .Size 16000 }}:00{{ end }}</itunes:duration>
+      <itunes:duration>{{ with .Params.duration }}{{ . }}{{ else }}{{ with resources.Get .Params.audio }}{{ div .Size 16000 }}:00{{ end }}{{ end }}</itunes:duration>
+      {{ with .Params.episode }}<itunes:episode>{{ . }}</itunes:episode>{{ end }}
       <itunes:summary>{{ printf "<![CDATA[%s]]>" .Content | safeHTML }}</itunes:summary>
       <itunes:explicit>false</itunes:explicit>
       <itunes:image href="{{ $.Site.BaseURL }}podcast.jpg"/>
